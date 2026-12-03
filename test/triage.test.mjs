@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import { after, test } from "node:test";
 
-process.env.PORT = "0";
-const { server } = await import("../server.mjs");
-if (!server.listening) await once(server, "listening");
-after(() => new Promise((resolve, reject) => {
-  server.close((error) => error ? reject(error) : resolve());
-}));
+import { createTriageServer } from "../server.mjs";
+
+const { server, stop } = createTriageServer();
+server.listen(0, "127.0.0.1");
+await once(server, "listening");
+after(stop);
 
 const endpoint = `http://127.0.0.1:${server.address().port}/api/triage`;
 

@@ -1,0 +1,4 @@
+body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif; }
+textarea { box-sizing: border-box; display: block; width: 100%; margin: .5rem 0; padding: .5rem; font: inherit; }
+button { padding: .4rem .8rem; font: inherit; }
+#draft { white-space: pre-wrap; overflow-wrap: anywhere; }
